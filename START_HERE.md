@@ -33,8 +33,24 @@ Read `work/report.txt`, then every `clips_*.png` and `sheet_*.png`. Check anythi
 
 Never claim a check you couldn't do. No sound means no comments on voice, music or SFX. List those under "check by ear".
 
-## Not available here
-`review-rules.md` was written for Milan's Mac. These parts only exist there, so skip them and don't pretend you ran them: the QA brain first pass (`qa_brain`, Gemini, clip audit, `findings.md`), brand bibles, per-brand lessons, and the learning loop (`register`, `harvest`, `lessons`).
+## If you already have the ad-qa skill installed
+That copy was written for Milan's Mac. **Where it and this file disagree, this file wins.** Swap its Mac-only steps like this:
+
+| The skill says | Do this instead |
+|---|---|
+| Read the vault `Ad QA Checklist.md` | `playbook/checklist.md` |
+| Read `brands/lessons.md` | `playbook/lessons.md` |
+| Read `brands/<slug>/lessons.md` | Skip it. Brand quick-flags are in the checklist |
+| Read `brands/<slug>/bible.md` | The brand's live website and the Notion page |
+| Run `qa_brain.live review`, read `findings.md` | Skip it. Do the full pass yourself |
+| Look at `audit.json` or the clip strips | `clips_*.png` from `qa_prep.py`, or watch the clip |
+| Tools in `~/ai-video-agent/qa_brain/prep/` | `scripts/` |
+| Gemini through `agy` | Skip it. Never sign in to another account for it |
+| `qa_brain.learn` pending / harvest / register / lessons / stats | Skip it. Only the Mac can do these |
+| `qa_brain.taste add` | Skip it. Tell Milan to run it on the Mac |
+| Post to Frame.io without waiting | Show the list and wait for his yes |
+
+Never say you ran a step you skipped. End each review with one line on what was skipped, so he knows if it needs a Mac pass.
 
 ## Report back
 Short, casual, no emojis. One line per finding: `**m:ss** – issue → fix`. Group them:
