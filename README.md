@@ -1,6 +1,6 @@
 # Apoge ad QA
 
-The `/ad-qa` process, packaged so a bot can run it away from the Mac.
+The `/ad-qa` process, packaged so any agent or tool can run it and improve after every review.
 
 **To use it:** give your bot read access to this repo, then send:
 
@@ -8,14 +8,14 @@ The `/ad-qa` process, packaged so a bot can run it away from the Mac.
 
 | File | What it is |
 |---|---|
-| `START_HERE.md` | Bot instructions |
+| `START_HERE.md` | Bot instructions, posting rules, and the RSI loop |
 | `playbook/lessons.md` | What Milan keeps, deletes and adds |
 | `playbook/review-rules.md` | The full review pass |
-| `playbook/checklist.md` | Mariano's recurring notes |
-| `scripts/` | Frame, caption, motion and audio tools |
+| `playbook/checklist.md` | Recurring notes |
+| `scripts/` | Frame, caption, motion, audio, and learning tools |
 
-**Phone vs Mac:** the Mac version also runs the QA brain (Gemini + clip audit), brand bibles and the learning loop. This one doesn't, so use the Mac for final passes.
+**Learning loop:** after Milan prunes a review in Frame.io, run the RSI steps in `START_HERE.md`. Generic lessons go back into `playbook/`. Local ledgers stay in gitignored `reviews/`. Brand bibles and brand specific overrides stay in gitignored `brands/`.
 
-**Updating:** on the Mac, run `python3 sync.py`, check `git diff`, then commit and push. Don't hand-edit `playbook/`, it gets overwritten.
+**Updating from the Mac:** `python3 sync.py` refreshes shared scripts and writes Mac playbook previews to `work/sync-preview/`. It does not overwrite `playbook/`, so RSI updates stay put. Merge any new generic Mac rules by hand, then run `python3 scripts/learn.py privacy-check`.
 
-Private repo. No client footage, scripts or brand docs in here.
+Private repo. No client footage, scripts, brand docs, review URLs, or client names from specific ads in here.

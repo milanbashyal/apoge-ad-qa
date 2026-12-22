@@ -19,7 +19,7 @@ for i,(a,b) in enumerate(clips):
     lum=np.concatenate([cv2.cvtColor(f,cv2.COLOR_BGR2GRAY).ravel() for f in fr]) if fr else gm.ravel()
     hi=float((lum>=245).mean()*100); lo=float((lum<=8).mean()*100); p99=float(np.percentile(lum,99)); p50=float(np.median(lum))
     # zoom-only detection: optical flow divergence pattern
-    zoom=''
+    zoom=''; zoom_s=0.0; zoom_res=0.0
     if len(g)>=2:
         f0=g[0].astype(np.uint8); f1=g[-1].astype(np.uint8)
         flow=cv2.calcOpticalFlowFarneback(f0,f1,None,0.5,3,15,3,5,1.2,0)
@@ -32,18 +32,21 @@ for i,(a,b) in enumerate(clips):
         s=(flow[...,0]*rx+flow[...,1]*ry).sum()/(rx**2+ry**2).sum()
         res=np.sqrt((flow[...,0]-s*rx)**2+(flow[...,1]-s*ry)**2).mean()
         zoom=f'{s*100:+.2f}%|res{res:.2f}|mag{resid:.2f}'
-    rows.append((i,a,d,mot,sharp,bright,zoom,hi,lo,p50,p99))
+        zoom_s, zoom_res = float(s), float(res)
+    rows.append((i,a,d,mot,sharp,bright,zoom,hi,lo,p50,p99,zoom_s,zoom_res))
 # flags are HINTS for the judge (confirm on the frames). Thresholds calibrated 2026-12-16 on dev:
 # dermaq_ad33's six "overexposed" notes all sit on clips with >=3% blown pixels or median luma >=168;
 # a correctly exposed cut (sovely_ad30) peaks at 1.1% / 164.
-def flags(i,a,d,mot,sharp,bright,zoom,hi,lo,p50,p99):
+def flags(i,a,d,mot,sharp,bright,zoom,hi,lo,p50,p99,zoom_s=0.0,zoom_res=0.0):
     out=[]
     if hi>=3 or p50>=168: out.append('OVEREXPOSED?')
     if lo>=15 or p50<=45: out.append('UNDEREXPOSED?')
     if mot<9 and d>=2: out.append('LOW-MOTION')
     if d>=3: out.append('LONG')
+    # Digital zoom-in is banned on every cut. Tiny residual + positive scale = Ken Burns / punch-in.
+    if zoom_s>=0.012 and zoom_res<=0.45: out.append('ZOOM-IN?')
     return ' '.join(out)
 print('clip start dur | mot = mean frame-to-frame change (under ~9 = little happens) | sharp = Laplacian variance | '
       'bri = mean luma | zoom = scale%|residual|magnitude (tiny residual with nonzero scale = zoom-only still) | '
       'hi = % pixels blown (luma>=245) | lo = % crushed (<=8) | p50/p99 = luma median/99th pct | flags')
-for r in rows: print('%3d %6.2f %5.2fs mot=%5.2f sharp=%6.0f bri=%4.0f %s hi=%4.1f%% lo=%4.1f%% p50=%3.0f p99=%3.0f'%r + '  ' + flags(*r))
+for r in rows: print('%3d %6.2f %5.2fs mot=%5.2f sharp=%6.0f bri=%4.0f %s hi=%4.1f%% lo=%4.1f%% p50=%3.0f p99=%3.0f'%r[:11] + '  ' + flags(*r))
