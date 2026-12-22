@@ -1,0 +1,10 @@
+work/
+*.mp4
+*.mov
+*.wav
+*.png
+*.jpg
+.env*
+__pycache__/
+.venv/
+.DS_Store
